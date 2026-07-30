@@ -48,13 +48,12 @@ Nova Control Center is a Windows-first, self-hosted dashboard for live system te
 
 ## Screenshots
 
-Release screenshots can be placed in `docs/assets/`:
 
 | Dashboard | Settings | Admin Panel |
 |---|---|---|
-| `docs/assets/dashboard.png` | `docs/assets/settings.png` | `docs/assets/admin-panel.png` |
+| `docs/assets/dashboard_screen.jpg` | `docs/assets/settings_screen.jpg` | `docs/assets/admin_screen.jpg` |
 
-The files are optional. Release artwork should use optimized PNG or WebP images and should not contain private hostnames, IP addresses, user data, passwords, or API keys.
+
 
 ## Architecture
 
