@@ -23,6 +23,7 @@ Nova Control Center is a Windows-first, self-hosted dashboard for live system te
 - [Development](#development)
 - [Configuration](#configuration)
 - [Troubleshooting](#troubleshooting)
+- [Development](#development)
 - [FAQ](#faq)
 - [Contributing](#contributing)
 - [License](#license)
@@ -297,6 +298,12 @@ Stop the conflicting process or configure the host URL for development. Do not e
 ### Hardware metrics show zero or empty values
 
 A missing value must be treated as unavailable. Check `/api/hardware/status` and the service log/Event Viewer rather than running Nova as Administrator.
+
+## Development
+
+Built with Arena.ai and proudly vibe coded. 🤖
+
+The project was developed through AI-assisted coding, experimentation, and hands-on testing.
 
 ## FAQ
 
