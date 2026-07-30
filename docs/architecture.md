@@ -8,7 +8,7 @@ flowchart TB
   Api --> Infra[Dashboard.Infrastructure]
   Api --> Pipe[HardwareMonitorClient]
   Pipe --> Service[NovaControlCenter.HardwareMonitor<br/>Windows Service]
-  Service --> Sensors[LibreHardwareMonitor + Windows APIs + WMI]
+  Service --> Sensors[OpenHardwareMonitorLib default<br/>LibreHardwareMonitor alternate<br/>Windows APIs + WMI]
   Api --> Browser[REST + SignalR widgets]
   Infra --> SQLite[(SQLite)]
 ```
@@ -27,4 +27,4 @@ flowchart TB
 
 `Sensors → NovaHardwareMonitor → secure Named Pipe → HardwareMonitorClient → IHardwareMonitorService → IMetricRegistry/SensorBroadcaster → widgets`
 
-The hardware service uses a versioned framed JSON protocol. A failed sensor is unavailable; it is not converted to a fake zero value. See [Hardware Monitoring Service](Hardware-Monitoring-Service.md).
+The hardware service uses a versioned framed JSON protocol. OpenHardwareMonitorLib is the default backend, while LibreHardwareMonitor remains selectable through `Hardware:Provider=LibreHardwareMonitor`. A failed sensor is unavailable; it is not converted to a fake zero value. The `/compare` diagnostic page can compare the active provider with OpenHardwareMonitorLib. See [Hardware Monitoring Service](wiki/Hardware-Monitoring-Service.md).

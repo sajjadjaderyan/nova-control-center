@@ -49,9 +49,10 @@ Nova Control Center is a Windows-first, self-hosted dashboard for live system te
 ## Screenshots
 
 | Dashboard | Settings | Admin Panel |
-|-----------|----------|-------------|
-| ![Dashboard](docs/assets/dashboard_screen.jpg) | ![Settings](docs/assets/settings_screen.jpg) | ![Admin Panel](docs/assets/admin_screen.jpg) |
+|---|---|---|
+| ![Nova dashboard](docs/assets/dashboard.jpg) | ![Nova settings](docs/assets/settings.jpg) | ![Nova Admin Panel](docs/assets/admin-panel.jpg) |
 
+Screenshots show the current dashboard, preferences, and administration experience. They contain no credentials or private configuration.
 
 ## Architecture
 
@@ -63,7 +64,7 @@ flowchart LR
     Backend --> Browser[Dashboard Widgets]
     Backend --> IPC[Secure Named Pipe IPC]
     IPC --> Service[NovaControlCenter.HardwareMonitor<br/>Windows Service]
-    Service --> Sensors[LibreHardwareMonitor<br/>Windows APIs and WMI]
+    Service --> Sensors[OpenHardwareMonitorLib default<br/>LibreHardwareMonitor alternate<br/>Windows APIs and WMI]
     Backend --> DB[(SQLite)]
 ```
 
@@ -77,7 +78,10 @@ The Hardware Monitoring Service is the only process that accesses privileged har
 - WinForms system-tray host.
 - Windows Worker Service hosting.
 - Named Pipes with an explicit Windows ACL.
-- LibreHardwareMonitor in the hardware service.
+- OpenHardwareMonitorLib as the default sensor backend.
+- LibreHardwareMonitorLib as a selectable alternate backend.
+- Windows WDDM performance counters for optional GPU utilization/memory diagnostics.
+- NVIDIA NVML when `nvml.dll` is available.
 - WMI and Windows APIs in the hardware service where required.
 - Entity Framework Core with SQLite.
 - Vanilla JavaScript, HTML, CSS, Lucide, Coloris, and Meteocons assets.
@@ -233,6 +237,7 @@ Default configuration is in `src/Dashboard.Api/appsettings.json` and is copied t
 
 Common settings include:
 
+- `Hardware:Provider` — `OpenHardwareMonitor` by default; set to `LibreHardwareMonitor` to select the retained LHM backend.
 - `Hardware:RefreshIntervalMs` — service polling interval where supported.
 - `Database:SeedDevelopmentUsers` — development seed behavior.
 - `NOVA_DASHBOARD_URL` — URL opened by the tray host.
@@ -247,6 +252,8 @@ Useful endpoints:
 - `GET /api/health` — backend health.
 - `GET /api/hardware/ping` — confirms backend routing only.
 - `GET /api/hardware/status` — service registration, IPC health, API compatibility, and a sample.
+- `GET /api/hardware/compare` — diagnostic comparison between the active provider and OpenHardwareMonitorLib.
+- `GET /compare` — live two-column provider comparison page, refreshed every second.
 - `GET /api/sensors` — current sensor snapshot.
 - `GET /api/metrics/definitions` — available metrics.
 - `GET /api/metrics/values` — current metric values.
@@ -327,6 +334,8 @@ Read the [Development Guide](docs/wiki/Development-Guide.md), [Project Architect
 4. Add tests and update documentation.
 5. Run `dotnet build` and `dotnet test`.
 6. Describe Windows-specific manual testing in the pull request.
+
+Hardware providers must implement `IHardwareSensorBackend`, preserve metric IDs and units, treat nullable sensor values correctly, and keep all privileged access inside `NovaHardwareMonitor`. Do not add sensor libraries to the unprivileged backend. Update credits and documentation when changing OpenHardwareMonitorLib, LibreHardwareMonitorLib, WDDM, NVML, native vendor APIs, assets, or external services.
 
 ## License
 

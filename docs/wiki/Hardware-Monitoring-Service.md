@@ -14,6 +14,8 @@ It reads and caches CPU, GPU, memory, storage, network, system, and dynamically 
 - No HTTP/TCP service port
 - ACL: authenticated interactive users can communicate; LocalSystem retains full control
 
+OpenHardwareMonitorLib is the default provider. Set `Hardware:Provider` to `LibreHardwareMonitor` to select the retained LHM backend.
+
 Operations include `snapshot` and health/status handshakes. The backend returns HTTP 503 for hardware-dependent routes when no valid service state exists.
 
 ## Fan support

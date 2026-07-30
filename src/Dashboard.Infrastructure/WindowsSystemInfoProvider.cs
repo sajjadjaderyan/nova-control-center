@@ -10,8 +10,8 @@ public sealed class WindowsSystemInfoProvider(IHardwareMonitorService monitor) :
         var state = await monitor.GetCurrentAsync(ct);
         var snapshot = state.Snapshot;
         return new SystemInfoState(
-            "Unknown",
-            Environment.MachineName,
+            snapshot.System.Manufacturer,
+            snapshot.System.Model,
             snapshot.Cpu.Model,
             snapshot.Gpu.Name,
             snapshot.Memory.Total,

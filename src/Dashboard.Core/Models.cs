@@ -1,13 +1,18 @@
 namespace Dashboard.Core;
 
 public sealed record FanReading(string Name,double Rpm);
-public sealed record SensorSnapshot(DateTimeOffset Timestamp, CpuMetrics Cpu, GpuMetrics Gpu, MemoryMetrics Memory, IReadOnlyList<DriveMetrics> Drives, NetworkMetrics Network, SystemMetrics System) { public IReadOnlyList<FanReading> Fans { get; init; } = Array.Empty<FanReading>(); }
+public sealed record DiskActivityReading(string Name,double? TotalActivity,double? ReadActivity,double? WriteActivity,double? ReadRate=null,double? WriteRate=null);
+public sealed record SensorSnapshot(DateTimeOffset Timestamp, CpuMetrics Cpu, GpuMetrics Gpu, MemoryMetrics Memory, IReadOnlyList<DriveMetrics> Drives, NetworkMetrics Network, SystemMetrics System) { public IReadOnlyList<FanReading> Fans { get; init; } = Array.Empty<FanReading>(); public IReadOnlyList<DiskActivityReading> DiskActivity { get; init; } = Array.Empty<DiskActivityReading>(); }
 public sealed record CpuMetrics(double Usage, double Temperature, double Frequency, double Power) { public string Model { get; init; } = "Unknown CPU"; }
-public sealed record GpuMetrics(double Usage, double Temperature, double VramUsed, double VramTotal, double Power) { public string Name { get; init; } = "Unknown GPU"; }
+public sealed record GpuMetrics(double Usage, double Temperature, double VramUsed, double VramTotal, double Power) { public string Name { get; init; } = "Unknown GPU"; public bool TemperatureAvailable { get; init; } = true; public bool PowerAvailable { get; init; } = true; public bool VramUsedAvailable { get; init; } = true; public bool VramTotalAvailable { get; init; } = true; }
 public sealed record MemoryMetrics(double Used, double Total, double Available) { public double Usage => Total <= 0 ? 0 : Used / Total * 100; public double Frequency { get; init; } }
 public sealed record DriveMetrics(string Name, double Used, double Total, double Free, double Temperature, double ReadSpeed, double WriteSpeed) { public double Usage => Total <= 0 ? 0 : Used / Total * 100; }
 public sealed record NetworkMetrics(double UploadSpeed, double DownloadSpeed, double Ping);
-public sealed record SystemMetrics(TimeSpan Uptime, string HostName, string OperatingSystem, bool Healthy);
+public sealed record SystemMetrics(TimeSpan Uptime, string HostName, string OperatingSystem, bool Healthy)
+{
+    public string Manufacturer { get; init; } = "Unknown";
+    public string Model { get; init; } = "Unknown";
+}
 public sealed record Note(Guid Id, string Title, string Content, DateTimeOffset UpdatedAt);
 public sealed record ServiceStatus(string ServiceName, string DisplayName, string State, bool IsInstalled, string? Detail = null);
 public sealed record WidgetDefinition(string Id, string Title, bool Enabled, string Category);

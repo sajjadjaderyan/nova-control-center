@@ -9,6 +9,8 @@ The backend listens on `http://localhost:5000` by default. Authentication is coo
 | GET | `/api/health` | Backend health |
 | GET | `/api/hardware/ping` | Backend routing only |
 | GET | `/api/hardware/status` | Service, IPC, compatibility, sample |
+| GET | `/api/hardware/compare` | Active-provider versus OpenHardwareMonitorLib comparison; diagnostic |
+| GET | `/compare` | Live two-column comparison page, refreshed every second |
 | GET | `/api/sensors` | Current sensor snapshot |
 | GET | `/api/metrics/definitions` | Available metric definitions |
 | GET | `/api/metrics/values` | Current metric values |

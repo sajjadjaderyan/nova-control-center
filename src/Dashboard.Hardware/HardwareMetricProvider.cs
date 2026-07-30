@@ -12,6 +12,8 @@ public sealed class HardwareMetricProvider(IHardwareMonitorService monitor) : IH
         try
         {
             var state = monitor.GetCurrentAsync(CancellationToken.None).GetAwaiter().GetResult();
+            foreach (var metric in state.Metrics.Values.Where(x => x.Id.StartsWith("disk.", StringComparison.OrdinalIgnoreCase) && x.Id.Contains("activity", StringComparison.OrdinalIgnoreCase)))
+                list.Add(new(metric.Id, metric.Id.Replace("disk.", "Disk ").Replace(".activity", " Activity").Replace('.', ' '), "Storage activity", "Disk", metric.Unit, MetricDataType.Number, Name, 1, true));
             foreach (var drive in state.Snapshot.Drives)
             {
                 var key = drive.Name.TrimEnd(':', '\\', '/').Replace('\\', '_').Replace('/', '_');
@@ -37,16 +39,14 @@ public sealed class HardwareMetricProvider(IHardwareMonitorService monitor) : IH
             ["cpu.name"] = new("cpu.name", null, "", "CPU", Name, s.Timestamp, s.Cpu.Model),
             ["gpu.name"] = new("gpu.name", null, "", "GPU", Name, s.Timestamp, s.Gpu.Name)
         };
-        Add(values, "gpu.usage", s.Gpu.Usage, "%", "GPU", s.Timestamp);
-        Add(values, "gpu.temperature", s.Gpu.Temperature, "°C", "GPU", s.Timestamp);
-        Add(values, "gpu.vram.used", s.Gpu.VramUsed * 1024 * 1024, "B", "GPU", s.Timestamp);
-        Add(values, "gpu.vram.total", s.Gpu.VramTotal * 1024 * 1024, "B", "GPU", s.Timestamp);
-        Add(values, "gpu.power", s.Gpu.Power, "W", "GPU", s.Timestamp);
+        // GPU and memory metric units are normalized by the active service backend.
+        // Do not remap or double-convert them here.
         Add(values, "system.uptime", s.System.Uptime.TotalSeconds, "s", "System", s.Timestamp);
         return values;
     }
 
     static void Add(Dictionary<string, MetricValue> values, string id, double value, string unit, string category, DateTimeOffset timestamp) => values[id] = new(id, value, unit, category, "Hardware Monitor", timestamp);
+    static void AddIfAvailable(Dictionary<string, MetricValue> values, string id, double value, string unit, string category, DateTimeOffset timestamp, bool available) { if (available) Add(values, id, value, unit, category, timestamp); }
     static string FanKey(string name) => name.Trim().ToLowerInvariant().Replace(" ", ".").Replace("·", ".").Replace("/", ".").Replace("\\", ".").Replace(":", "");
     static string FriendlyFanName(string raw)
     {

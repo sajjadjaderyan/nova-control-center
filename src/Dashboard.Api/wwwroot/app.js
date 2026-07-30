@@ -342,7 +342,7 @@ const previousWeatherChartEnhance=window.enhanceWeatherChart;window.enhanceWeath
 
 async function loadMedia(){try{const m=await get('/api/media');if($('#mediaStatus')){$('#mediaStatus').textContent=m.available?'READY':'UNAVAILABLE';$('#mediaStatus').className='status-pill '+(m.available?'ok':'')}}catch{}}
 async function mediaControl(action){try{await get('/api/media/'+action,{method:'POST'});loadMedia()}catch(e){console.warn(e)}}
-async function loadSystemInfo(){try{const x=await get('/api/system-info');$('#systemInfoList').innerHTML=`<div><span>Manufacturer</span><b>${esc(x.manufacturer)}</b></div><div><span>Model</span><b>${esc(x.model)}</b></div><div><span>CPU</span><b>${esc(x.cpu)}</b></div><div><span>GPU</span><b>${esc(x.gpu)}</b></div><div><span>RAM</span><b>${x.ramGb} GB</b></div><div><span>Windows</span><b>${esc(x.windowsVersion)} · ${esc(x.architecture)}</b></div>`}catch{}}
+async function loadSystemInfo(){try{const x=await get('/api/system-info');$('#systemInfoList').innerHTML=`<div><span>Manufacturer</span><b>${esc(x.manufacturer)}</b></div><div><span>Model</span><b>${esc(x.model)}</b></div><div><span>CPU</span><b>${esc(x.cpu)}</b></div><div><span>GPU</span><b>${esc(x.gpu)}</b></div><div><span>RAM</span><b>${Number(x.ramGb||0).toFixed(1)} GB</b></div><div><span>Windows</span><b>${esc(x.windowsVersion)} · ${esc(x.architecture)}</b></div>`}catch{}}
 loadMedia();loadSystemInfo();setInterval(loadMedia,5000);
 
 // Local clipboard history. Browser permissions require an explicit user gesture to read clipboard text.
