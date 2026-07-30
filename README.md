@@ -301,7 +301,7 @@ A missing value must be treated as unavailable. Check `/api/hardware/status` and
 
 ## Development
 
-Built with Arena.ai and proudly vibe coded. 🤖
+ Vibe coded and Built with Arena.ai 🤖
 
 The project was developed through AI-assisted coding, experimentation, and hands-on testing.
 
