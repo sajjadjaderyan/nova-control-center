@@ -48,11 +48,9 @@ Nova Control Center is a Windows-first, self-hosted dashboard for live system te
 
 ## Screenshots
 
-
 | Dashboard | Settings | Admin Panel |
-|---|---|---|
-| `docs/assets/dashboard_screen.jpg` | `docs/assets/settings_screen.jpg` | `docs/assets/admin_screen.jpg` |
-
+|-----------|----------|-------------|
+| ![Dashboard](docs/assets/dashboard_screen.jpg) | ![Settings](docs/assets/settings_screen.jpg) | ![Admin Panel](docs/assets/admin_screen.jpg) |
 
 
 ## Architecture
