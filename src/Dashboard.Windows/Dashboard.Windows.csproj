@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>NovaControlCenter</AssemblyName>
+    <RootNamespace>Dashboard.Windows</RootNamespace>
+    <Product>Nova Control Center</Product>
+    <AssemblyTitle>Nova Control Center</AssemblyTitle>
+    <Description>Nova Control Center system tray host</Description>
+    <ApplicationIcon>nova.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dashboard.Api\Dashboard.Api.csproj" />
+    <ProjectReference Include="..\NovaHardwareMonitor\NovaHardwareMonitor.csproj" />
+    <Content Include="..\Dashboard.Api\wwwroot\**\*" Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\Dashboard.Api\wwwroot\branding\nova.ico" Link="nova.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="PublishHardwareMonitor" BeforeTargets="Publish">
+    <PropertyGroup>
+      <HardwareMonitorPublishDir>$(IntermediateOutputPath)HardwareMonitorPublish\</HardwareMonitorPublishDir>
+    </PropertyGroup>
+    <MSBuild Projects="..\NovaHardwareMonitor\NovaHardwareMonitor.csproj" Targets="Publish" Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$(HardwareMonitorPublishDir)" />
+    <ItemGroup>
+      <HardwareMonitorFiles Include="$(HardwareMonitorPublishDir)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HardwareMonitorFiles)" DestinationFiles="@(HardwareMonitorFiles->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

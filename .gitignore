@@ -1,0 +1,30 @@
+.vs/
+bin/
+obj/
+data/*.json
+*.user
+*.suo
+.DS_Store
+# Local SQLite database
+src/Dashboard.Api/data/*.db
+src/Dashboard.Api/data/*.db-shm
+src/Dashboard.Api/data/*.db-wal
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Runtime, publish, and diagnostic output
+publish/
+artifacts/
+logs/
+**/logs/
+*.log
+
+# Local databases and SQLite sidecars
+*.db
+*.db-shm
+*.db-wal

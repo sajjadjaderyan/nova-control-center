@@ -1,0 +1,8 @@
+<Project>
+  <!-- Keep all existing projects portable; the dedicated Windows host is the only Windows-targeted project. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'Dashboard.Windows'">
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFrameworks>net8.0</TargetFrameworks>
+    <EnableWindowsTargeting>false</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

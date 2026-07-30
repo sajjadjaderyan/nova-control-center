@@ -1,0 +1,12 @@
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,#142b46,#07101d 45%,#050b14);color:#edf5ff;font:14px Segoe UI,system-ui,sans-serif;display:grid;place-items:center}.auth-shell{width:min(430px,calc(100% - 30px));padding:34px;border:1px solid #ffffff1c;border-radius:25px;background:#112138d9;box-shadow:0 25px 80px #0008;backdrop-filter:blur(18px)}.brand{text-align:center;letter-spacing:5px;font-weight:700}.brand span{display:block;color:#53d8e8;font-size:28px;margin-bottom:5px}.brand small{color:#8296ad;font-size:9px;letter-spacing:3px}.auth-shell h1{text-align:center;margin:30px 0 8px;font-size:30px}.subtle{color:#8296ad;text-align:center;line-height:1.5}.form{display:grid;gap:13px;margin-top:25px}.form label{color:#8296ad;font-size:11px}.form input{display:block;width:100%;margin-top:6px;padding:13px;border:1px solid #ffffff1d;border-radius:10px;background:#071321;color:#edf5ff;outline:none}.form input:focus{border-color:#53d8e8;box-shadow:0 0 0 3px #53d8e81c}.primary{border:0;border-radius:10px;padding:13px;background:#53d8e8;color:#07101d;font-weight:600;cursor:pointer}.links{text-align:center;margin-top:20px;color:#8296ad}.links a{color:#53d8e8;text-decoration:none}.auth-error{padding:10px;border:1px solid #ff6f7f77;border-radius:9px;background:#ff6f7f14;color:#ffc9cf;font-size:12px}.remember{display:flex!important;align-items:center;gap:8px}.remember input{display:inline-block;width:auto;margin:0}.auth-ok{color:#65e6af;font-size:12px}
+.back-dashboard{display:block;text-align:center;margin-top:20px;color:#8296ad;text-decoration:none;font-size:12px}.back-dashboard:hover{color:#53d8e8}
+
+.auth-shell .brand{display:flex;align-items:center;gap:10px}.auth-shell .brand img{width:38px;height:38px;border-radius:11px;object-fit:cover}.auth-shell .brand small{display:block}
+
+/* Global scrollbar contract for authentication pages. */
+:root,html,body,*{scrollbar-width:thin!important;scrollbar-color:#53d8e8 rgba(0,0,0,.22)!important}
+::-webkit-scrollbar,*::-webkit-scrollbar{width:7px!important;height:7px!important}
+::-webkit-scrollbar-track,*::-webkit-scrollbar-track{background:rgba(0,0,0,.22)!important;border-radius:6px!important}
+::-webkit-scrollbar-thumb,*::-webkit-scrollbar-thumb{background:#53d8e8!important;border:2px solid #10233a!important;border-radius:8px!important}
+::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:hover{background:#6d8cff!important}
+::-webkit-scrollbar-corner,*::-webkit-scrollbar-corner{background:transparent!important}

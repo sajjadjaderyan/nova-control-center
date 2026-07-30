@@ -1,0 +1,5 @@
+namespace Dashboard.Infrastructure.Data;
+public sealed class UserEntity { public int Id { get; set; } public string Username { get; set; } = ""; public string DisplayName { get; set; } = ""; public string PasswordHash { get; set; } = ""; public DateTimeOffset CreatedAt { get; set; } public DateTimeOffset UpdatedAt { get; set; } public bool IsActive { get; set; } = true; public ICollection<UserRoleEntity> UserRoles { get; set; } = new List<UserRoleEntity>(); }
+public sealed class RoleEntity { public int Id { get; set; } public string Name { get; set; } = ""; public DateTimeOffset CreatedAt { get; set; } public ICollection<UserRoleEntity> UserRoles { get; set; } = new List<UserRoleEntity>(); }
+public sealed class UserRoleEntity { public int UserId { get; set; } public UserEntity User { get; set; } = null!; public int RoleId { get; set; } public RoleEntity Role { get; set; } = null!; }
+public sealed class ApplicationSettingEntity { public int Id { get; set; } public string Key { get; set; } = ""; public string Value { get; set; } = ""; public DateTimeOffset UpdatedAt { get; set; } }
